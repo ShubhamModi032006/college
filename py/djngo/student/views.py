@@ -1,7 +1,10 @@
 from django.shortcuts import render, get_object_or_404
-from django.http import HttpResponse
 
 from .models import Student
+
+
+def Nav(request):
+    return render(request, 'student/navbar.html')
 
 
 def home(request):
@@ -9,8 +12,27 @@ def home(request):
     return render(request, 'student/frontend.html', {'students': students})
 
 
+
 def about(request):
-    return HttpResponse("About Me")
+    return render(request, 'student/about.html')
+
+
+def add_student(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        age = request.POST.get('age')
+        email = request.POST.get('email')
+
+        Student.objects.create(
+            name=name,
+            age=age,
+            mail=email
+        )
+
+        return render(request, 'student/add_student.html', {'success': True})
+
+    return render(request, 'student/add_student.html')
+
 
 
 def std_list(request):
