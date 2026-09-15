@@ -19,6 +19,25 @@
       <label>Email: </label>
       <input type="email" name="email" required /> <br /><br />
 
+      <label>Department: </label>
+      <select name="department">
+        <option value="">-- Select Department --</option>
+        {% for dept in departments %}
+          <option value="{{ dept.id }}">{{ dept.name }}</option>
+        {% endfor %}
+      </select> <br /><br />
+
+      <label>Courses: </label><br />
+      {% for course in courses %}
+        <input type="checkbox" name="courses" value="{{ course.id }}" id="course_{{ course.id }}">
+        <label for="course_{{ course.id }}">{{ course.title }}</label><br />
+      {% empty %}
+        <p>No courses available</p>
+      {% endfor %}<br />
+
+      <label>Bio (Profile): </label><br />
+      <textarea name="bio" rows="4" cols="50"></textarea><br /><br />
+
       <button type="submit">Add Student</button>
     </form>
   </body>

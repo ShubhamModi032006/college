@@ -13,5 +13,20 @@
     <h3>Name: {{data.name}}</h3>
     <h3>Age: {{data.age}}</h3>
     <h3>Email: {{data.email}}</h3>
+    <h3>Department: {{data.department.name|default:"None"}}</h3>
+
+    <h3>Enrolled Courses:</h3>
+    <ul>
+        {% for c in data.course.all %}
+            <li>{{ c.title }}</li>
+        {% empty %}
+            <li>No courses enrolled</li>
+        {% endfor %}
+    </ul>
+
+    {% if data.stdprofile %}
+        <h3>Bio:</h3>
+        <p>{{ data.stdprofile.bio }}</p>
+    {% endif %}
 </body>
 </html>

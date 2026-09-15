@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Detail</title>
+</head>
+<body>
+    {% include 'student/navbar.html' %}
+
+    <h1>Department detail</h1>
+    <h3>ID: {{data.id}}</h3>
+    <h3>Name: {{data.name}}</h3>
+    <h3>student inrolled : </h3>
+    <ul>
+        {% for student in data.students.all%}
+            <li>{{ student.name }}</li>
+        {% empty %}
+            <li>No students enrolled</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

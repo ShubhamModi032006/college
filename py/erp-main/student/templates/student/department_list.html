@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student List</title>
+</head>
+<body>
+    {% include 'student/navbar.html' %}
+    <h1>department List</h1>
+    <h3>Total Department: {{data | length}}</h3>
+    {% for department in data %}
+       <a href="{% url 'department_detail' department.id %}"> <li>{{department.id}} - {{department.name | upper}}</li></a>
+    {% endfor %}
+</body>
+</html>
