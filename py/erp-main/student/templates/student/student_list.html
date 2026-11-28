@@ -8,6 +8,10 @@
 <body>
     {% include 'student/navbar.html' %}
     <h1>Student List</h1>
+    <form method="GET">
+        {{form.as_p}}
+        <button type="submit">Search</button>
+    </form>
     <h3>Total Student: {{data | length}}</h3>
     {% for student in data %}
        <a href="{% url 'student_detail' student.id %}"> <li>{{student.id}} - {{student.name | upper}}</li></a>
